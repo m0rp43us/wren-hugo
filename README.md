@@ -254,14 +254,49 @@ Create new partials in `layouts/partials/` and include them in your templates:
 
 ## Deployment
 
-### GitHub Pages
+### GitHub Pages (Recommended)
+
+This repository includes a GitHub Actions workflow that automatically builds and deploys your site to GitHub Pages.
+
+#### Setup Instructions:
+
+1. **Push your code to GitHub:**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git remote add origin https://github.com/yourusername/wren-hugo.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+2. **Enable GitHub Pages:**
+   - Go to your repository on GitHub
+   - Navigate to **Settings** → **Pages**
+   - Under **Source**, select **GitHub Actions**
+   - The workflow will automatically deploy on every push to `main` branch
+
+3. **Update baseURL (Optional):**
+   - If your site is at `https://yourusername.github.io/wren-hugo/`, update `config.yaml`:
+     ```yaml
+     baseURL: 'https://yourusername.github.io/wren-hugo/'
+     ```
+   - If using a custom domain, update it to your domain
+
+4. **Your site will be live at:**
+   - `https://yourusername.github.io/wren-hugo/` (if repository name is `wren-hugo`)
+   - Or your custom domain if configured
+
+#### Manual Deployment (Alternative):
+
+If you prefer manual deployment:
 
 1. Build the site:
 ```bash
 hugo
 ```
 
-2. Push the `public/` directory to your `gh-pages` branch, or use GitHub Actions.
+2. Push the `public/` directory to your `gh-pages` branch.
 
 ### Netlify
 
