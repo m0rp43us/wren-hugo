@@ -265,7 +265,7 @@ This repository includes a GitHub Actions workflow that automatically builds and
    git init
    git add .
    git commit -m "Initial commit"
-   git remote add origin https://github.com/yourusername/wren-hugo.git
+   git remote add origin https://github.com/m0rp43us/wren-hugo.git
    git branch -M main
    git push -u origin main
    ```
@@ -277,14 +277,14 @@ This repository includes a GitHub Actions workflow that automatically builds and
    - The workflow will automatically deploy on every push to `main` branch
 
 3. **Update baseURL (Optional):**
-   - If your site is at `https://yourusername.github.io/wren-hugo/`, update `config.yaml`:
+   - If your site is at `https://m0rp43us.github.io/wren-hugo/`, update `config.yaml`:
      ```yaml
-     baseURL: 'https://yourusername.github.io/wren-hugo/'
+     baseURL: 'https://m0rp43us.github.io/wren-hugo/'
      ```
    - If using a custom domain, update it to your domain
 
 4. **Your site will be live at:**
-   - `https://yourusername.github.io/wren-hugo/` (if repository name is `wren-hugo`)
+   - `https://m0rp43us.github.io/wren-hugo/` (if repository name is `wren-hugo`)
    - Or your custom domain if configured
 
 #### Manual Deployment (Alternative):

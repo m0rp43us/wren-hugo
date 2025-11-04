@@ -7,7 +7,7 @@
    git init
    git add .
    git commit -m "Initial commit"
-   git remote add origin https://github.com/yourusername/wren-hugo.git
+   git remote add origin https://github.com/m0rp43us/wren-hugo.git
    git branch -M main
    git push -u origin main
    ```
@@ -19,9 +19,9 @@
 
 3. **Update baseURL in `config.yaml`:**
    
-   If your repository is `yourusername/wren-hugo`:
+   If your repository is `m0rp43us/wren-hugo`:
    ```yaml
-   baseURL: 'https://yourusername.github.io/wren-hugo/'
+   baseURL: 'https://m0rp43us.github.io/wren-hugo/'
    ```
    
    If using a custom domain:
@@ -30,7 +30,7 @@
    ```
 
 4. **Your site will be live at:**
-   - `https://yourusername.github.io/wren-hugo/` (default)
+   - `https://m0rp43us.github.io/wren-hugo/` (default)
    - Or your custom domain if configured
 
 ## How It Works
