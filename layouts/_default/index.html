@@ -1,0 +1,371 @@
+{{ define "main" }}
+<article>
+
+  <!-- 
+    - #HERO
+  -->
+
+  <section class="hero" id="home" aria-label="home">
+    <div class="container">
+
+      <div class="hero-content">
+
+        <p class="hero-subtitle">{{ .Site.Params.hero.subtitle }}</p>
+
+        <h1 class="headline headline-1 section-title">
+          {{ .Site.Params.hero.title | safeHTML }}
+        </h1>
+
+        <p class="hero-text">
+          {{ .Site.Params.hero.text }}
+        </p>
+
+        <div class="input-wrapper">
+
+          <input type="email" name="email_address" placeholder="Type your email address" required
+            class="input-field" autocomplete="off">
+
+          <button class="btn btn-primary">
+            <span class="span">Subscribe</span>
+
+            <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="hero-banner">
+
+        <img src="{{ .Site.Params.hero.image | relURL }}" width="327" height="490" alt="{{ .Site.Params.author.name }}" class="w-100">
+
+        <img src="{{ "assets/images/pattern-2.svg" | relURL }}" width="27" height="26" alt="shape" class="shape shape-1">
+
+        <img src="{{ "assets/images/pattern-3.svg" | relURL }}" width="27" height="26" alt="shape" class="shape shape-2">
+
+      </div>
+
+      <img src="{{ "assets/images/shadow-1.svg" | relURL }}" width="500" height="800" alt="" class="hero-bg hero-bg-1">
+
+      <img src="{{ "assets/images/shadow-2.svg" | relURL }}" width="500" height="500" alt="" class="hero-bg hero-bg-2">
+
+    </div>
+  </section>
+
+  <!-- 
+    - #TOPICS
+  -->
+
+  <section class="topics" id="topics" aria-labelledby="topic-label">
+    <div class="container">
+
+      <div class="card topic-card">
+
+        <div class="card-content">
+
+          <h2 class="headline headline-2 section-title card-title" id="topic-label">
+            Hot topics
+          </h2>
+
+          <p class="card-text">
+            Don't miss out on the latest news about Travel tips, Hotels review, Food guide...
+          </p>
+
+          <div class="btn-group">
+            <button class="btn-icon" aria-label="previous" data-slider-prev>
+              <ion-icon name="arrow-back" aria-hidden="true"></ion-icon>
+            </button>
+
+            <button class="btn-icon" aria-label="next" data-slider-next>
+              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+            </button>
+          </div>
+
+        </div>
+
+        <div class="slider" data-slider>
+          <ul class="slider-list" data-slider-container>
+            {{ range .Site.Params.topics }}
+            <li class="slider-item">
+              <a href="/posts/?category={{ .name | urlize }}" class="slider-card">
+
+                <figure class="slider-banner img-holder" style="--width: 507; --height: 618;">
+                  <img src="{{ .image | relURL }}" width="507" height="618" loading="lazy" alt="{{ .name }}"
+                    class="img-cover">
+                </figure>
+
+                <div class="slider-content">
+                  <span class="slider-title">{{ .name }}</span>
+
+                  <p class="slider-subtitle">{{ .count }} Articles</p>
+                </div>
+
+              </a>
+            </li>
+            {{ end }}
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 
+    - #FEATURED POST
+  -->
+
+  <section class="section feature" aria-label="feature" id="featured">
+    <div class="container">
+
+      <h2 class="headline headline-2 section-title">
+        <span class="span">Editor's picked</span>
+      </h2>
+
+      <p class="section-text">
+        Featured and highly rated articles
+      </p>
+
+      <ul class="feature-list">
+        {{ range first 5 (where .Site.RegularPages "Params.featured" true) }}
+        <li>
+          <div class="card feature-card">
+
+            <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
+              <img src="{{ .Params.image | default "/assets/images/featured-1.png" | relURL }}" width="1602" height="903" loading="lazy"
+                alt="{{ .Title }}" class="img-cover">
+            </figure>
+
+            <div class="card-content">
+
+              <div class="card-wrapper">
+                <div class="card-tag">
+                  {{ if .Params.tags }}
+                  {{ range first 2 .Params.tags }}
+                  <a href="/tags/{{ . | urlize }}/" class="span hover-2">#{{ . }}</a>
+                  {{ end }}
+                  {{ end }}
+                </div>
+
+                <div class="wrapper">
+                  <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+
+                  <span class="span">{{ .ReadingTime }} mins read</span>
+                </div>
+              </div>
+
+              <h3 class="headline headline-3">
+                <a href="{{ .RelPermalink }}" class="card-title hover-2">
+                  {{ .Title }}
+                </a>
+              </h3>
+
+              <div class="card-wrapper">
+
+                <div class="profile-card">
+                  <img src="{{ .Params.author.image | default "/assets/images/author-1.png" | relURL }}" width="48" height="48" loading="lazy" alt="{{ .Params.author.name | default .Site.Params.author.name }}"
+                    class="profile-banner">
+
+                  <div>
+                    <p class="card-title">{{ .Params.author.name | default .Site.Params.author.name }}</p>
+
+                    <p class="card-subtitle">{{ .Date.Format "02 Jan 2006" }}</p>
+                  </div>
+                </div>
+
+                <a href="{{ .RelPermalink }}" class="card-btn">Read more</a>
+
+              </div>
+
+            </div>
+
+          </div>
+        </li>
+        {{ else }}
+        {{ range first 5 .Site.RegularPages }}
+        <li>
+          <div class="card feature-card">
+
+            <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
+              <img src="{{ .Params.image | default "/assets/images/featured-1.png" | relURL }}" width="1602" height="903" loading="lazy"
+                alt="{{ .Title }}" class="img-cover">
+            </figure>
+
+            <div class="card-content">
+
+              <div class="card-wrapper">
+                <div class="card-tag">
+                  {{ if .Params.tags }}
+                  {{ range first 2 .Params.tags }}
+                  <a href="/tags/{{ . | urlize }}/" class="span hover-2">#{{ . }}</a>
+                  {{ end }}
+                  {{ end }}
+                </div>
+
+                <div class="wrapper">
+                  <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+
+                  <span class="span">{{ .ReadingTime }} mins read</span>
+                </div>
+              </div>
+
+              <h3 class="headline headline-3">
+                <a href="{{ .RelPermalink }}" class="card-title hover-2">
+                  {{ .Title }}
+                </a>
+              </h3>
+
+              <div class="card-wrapper">
+
+                <div class="profile-card">
+                  <img src="{{ .Params.author.image | default "/assets/images/author-1.png" | relURL }}" width="48" height="48" loading="lazy" alt="{{ .Params.author.name | default .Site.Params.author.name }}"
+                    class="profile-banner">
+
+                  <div>
+                    <p class="card-title">{{ .Params.author.name | default .Site.Params.author.name }}</p>
+
+                    <p class="card-subtitle">{{ .Date.Format "02 Jan 2006" }}</p>
+                  </div>
+                </div>
+
+                <a href="{{ .RelPermalink }}" class="card-btn">Read more</a>
+
+              </div>
+
+            </div>
+
+          </div>
+        </li>
+        {{ end }}
+        {{ end }}
+      </ul>
+
+      <a href="/posts/" class="btn btn-secondary">
+        <span class="span">Show More Posts</span>
+
+        <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+      </a>
+
+    </div>
+
+    <img src="{{ "assets/images/shadow-3.svg" | relURL }}" width="500" height="1500" loading="lazy" alt="" class="feature-bg">
+
+  </section>
+
+  <!-- 
+    - #POPULAR TAGS
+  -->
+
+  <section class="tags" aria-labelledby="tag-label">
+    <div class="container">
+
+      <h2 class="headline headline-2 section-title" id="tag-label">
+        <span class="span">Popular Tags</span>
+      </h2>
+
+      <p class="section-text">
+        Most searched keywords
+      </p>
+
+      <ul class="grid-list">
+        {{ range .Site.Params.tags }}
+        <li>
+          <a href="/tags/{{ .name | urlize }}/" class="card tag-btn">
+            <img src="{{ .image | relURL }}" width="32" height="32" loading="lazy" alt="{{ .name }}">
+
+            <p class="btn-text">{{ .name }}</p>
+          </a>
+        </li>
+        {{ end }}
+      </ul>
+
+    </div>
+  </section>
+
+  <!-- 
+    - #RECENT POST
+  -->
+
+  <section class="section recent-post" id="recent" aria-labelledby="recent-label">
+    <div class="container">
+
+      <div class="post-main">
+
+        <h2 class="headline headline-2 section-title">
+          <span class="span">Recent posts</span>
+        </h2>
+
+        <p class="section-text">
+          Don't miss the latest trends
+        </p>
+
+        <ul class="grid-list">
+          {{ range first 5 .Site.RegularPages }}
+          <li>
+            <div class="recent-post-card">
+
+              <figure class="card-banner img-holder" style="--width: 271; --height: 258;">
+                <img src="{{ .Params.image | default "/assets/images/recent-post-1.jpg" | relURL }}" width="271" height="258" loading="lazy"
+                  alt="{{ .Title }}" class="img-cover">
+              </figure>
+
+              <div class="card-content">
+
+                <a href="{{ .RelPermalink }}" class="card-badge">{{ .Params.category | default "General" }}</a>
+
+                <h3 class="headline headline-3 card-title">
+                  <a href="{{ .RelPermalink }}" class="link hover-2">{{ .Title }}</a>
+                </h3>
+
+                <p class="card-text">
+                  {{ .Summary | default (truncate 150 .Content) }}
+                </p>
+
+                <div class="card-wrapper">
+                  <div class="card-tag">
+                    {{ if .Params.tags }}
+                    {{ range first 2 .Params.tags }}
+                    <a href="/tags/{{ . | urlize }}/" class="span hover-2"># {{ . }}</a>
+                    {{ end }}
+                    {{ end }}
+                  </div>
+
+                  <div class="wrapper">
+                    <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+
+                    <span class="span">{{ .ReadingTime }} mins read</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </li>
+          {{ end }}
+        </ul>
+
+        <nav aria-label="pagination" class="pagination">
+          <a href="/posts/" class="btn btn-secondary">
+            <span class="span">View All Posts</span>
+            <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+          </a>
+        </nav>
+
+      </div>
+
+      <div class="post-aside grid-list">
+
+        {{ partial "popular-posts.html" . }}
+
+        {{ partial "comments.html" . }}
+
+        {{ partial "instagram.html" . }}
+
+      </div>
+
+    </div>
+  </section>
+
+</article>
+{{ end }}
+

@@ -1,0 +1,107 @@
+{{ define "main" }}
+<article>
+
+  <section class="section recent-post" id="recent" aria-labelledby="recent-label">
+    <div class="container">
+
+      <div class="post-main">
+
+        <h2 class="headline headline-2 section-title">
+          <span class="span">{{ .Title | default "Recent posts" }}</span>
+        </h2>
+
+        <p class="section-text">
+          {{ .Description | default "Don't miss the latest trends" }}
+        </p>
+
+        <ul class="grid-list">
+          {{ range .Paginator.Pages }}
+          <li>
+            <div class="recent-post-card">
+
+              <figure class="card-banner img-holder" style="--width: 271; --height: 258;">
+                <img src="{{ .Params.image | default "/assets/images/recent-post-1.jpg" | relURL }}" width="271" height="258" loading="lazy"
+                  alt="{{ .Title }}" class="img-cover">
+              </figure>
+
+              <div class="card-content">
+
+                <a href="{{ .RelPermalink }}" class="card-badge">{{ .Params.category | default "General" }}</a>
+
+                <h3 class="headline headline-3 card-title">
+                  <a href="{{ .RelPermalink }}" class="link hover-2">{{ .Title }}</a>
+                </h3>
+
+                <p class="card-text">
+                  {{ .Summary | default (truncate 150 .Content) }}
+                </p>
+
+                <div class="card-wrapper">
+                  <div class="card-tag">
+                    {{ if .Params.tags }}
+                    {{ range first 2 .Params.tags }}
+                    <a href="/tags/{{ . | urlize }}/" class="span hover-2"># {{ . }}</a>
+                    {{ end }}
+                    {{ end }}
+                  </div>
+
+                  <div class="wrapper">
+                    <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+
+                    <span class="span">{{ .ReadingTime }} mins read</span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </li>
+          {{ end }}
+        </ul>
+
+        {{ if gt .Paginator.TotalPages 1 }}
+        <nav aria-label="pagination" class="pagination">
+
+          {{ if .Paginator.HasPrev }}
+          <a href="{{ .Paginator.Prev.URL }}" class="pagination-btn" aria-label="previous page">
+            <ion-icon name="arrow-back" aria-hidden="true"></ion-icon>
+          </a>
+          {{ end }}
+
+          {{ range .Paginator.Pagers }}
+          {{ if eq .PageNumber $.Paginator.PageNumber }}
+          <a href="{{ .URL }}" class="pagination-btn active">{{ .PageNumber }}</a>
+          {{ else if or (eq .PageNumber 1) (eq .PageNumber $.Paginator.TotalPages) (and (ge .PageNumber (sub $.Paginator.PageNumber 2)) (le .PageNumber (add $.Paginator.PageNumber 2))) }}
+          <a href="{{ .URL }}" class="pagination-btn">{{ .PageNumber }}</a>
+          {{ else if or (eq .PageNumber (sub $.Paginator.PageNumber 3)) (eq .PageNumber (add $.Paginator.PageNumber 3)) }}
+          <a href="{{ .URL }}" class="pagination-btn" aria-label="more page">...</a>
+          {{ end }}
+          {{ end }}
+
+          {{ if .Paginator.HasNext }}
+          <a href="{{ .Paginator.Next.URL }}" class="pagination-btn" aria-label="next page">
+            <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
+          </a>
+          {{ end }}
+
+        </nav>
+        {{ end }}
+
+      </div>
+
+      <div class="post-aside grid-list">
+
+        {{ partial "popular-posts.html" . }}
+
+        {{ partial "comments.html" . }}
+
+        {{ partial "instagram.html" . }}
+
+      </div>
+
+    </div>
+  </section>
+
+</article>
+{{ end }}
+

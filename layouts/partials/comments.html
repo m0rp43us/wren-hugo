@@ -1,0 +1,60 @@
+<div class="card aside-card">
+
+  <h3 class="headline headline-2 aside-title">
+    <span class="span">Last Comment</span>
+  </h3>
+
+  <ul class="comment-list">
+    {{ if .Site.Params.comments }}
+    {{ range first 3 .Site.Params.comments }}
+    <li>
+      <div class="comment-card">
+
+        <blockquote class="card-text">
+          "{{ .text }}"
+        </blockquote>
+
+        <div class="profile-card">
+          <figure class="profile-banner img-holder">
+            <img src="{{ .author.image | default "/assets/images/author-6.png" | relURL }}" width="32" height="32" loading="lazy" alt="{{ .author.name }}">
+          </figure>
+
+          <div>
+            <p class="card-title">{{ .author.name }}</p>
+
+            <time class="card-date" datetime="{{ .date }}">{{ .date }}</time>
+          </div>
+        </div>
+
+      </div>
+    </li>
+    {{ end }}
+    {{ else }}
+    <!-- Sample comments when none are configured -->
+    <li>
+      <div class="comment-card">
+
+        <blockquote class="card-text">
+          " Gosh jaguar ostrich quail one excited dear hello and bound and the and bland moral misheard
+          roadrunner "
+        </blockquote>
+
+        <div class="profile-card">
+          <figure class="profile-banner img-holder">
+            <img src="{{ "assets/images/author-6.png" | relURL }}" width="32" height="32" loading="lazy" alt="Jane Cooper">
+          </figure>
+
+          <div>
+            <p class="card-title">Jane Cooper</p>
+
+            <time class="card-date" datetime="2022-04-15">15 April 2022</time>
+          </div>
+        </div>
+
+      </div>
+    </li>
+    {{ end }}
+  </ul>
+
+</div>
+

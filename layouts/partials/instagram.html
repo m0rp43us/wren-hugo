@@ -1,0 +1,23 @@
+<div class="card aside-card insta-card">
+
+  <a href="{{ .Site.Params.footer.social.instagram }}" class="logo">
+    <img src="{{ .Site.Params.logo | relURL }}" width="119" height="37" loading="lazy" alt="{{ .Site.Title }} logo">
+  </a>
+
+  <p class="card-text">
+    Follow us on instagram
+  </p>
+
+  <ul class="insta-list">
+    {{ range $i := seq 9 }}
+    <li>
+      <a href="{{ $.Site.Params.footer.social.instagram }}" class="insta-post img-holder" style="--width: 276; --height: 277;">
+        <img src="{{ printf "/assets/images/insta-post-%d.png" $i | relURL }}" width="276" height="277" loading="lazy" alt="insta post"
+          class="img-cover">
+      </a>
+    </li>
+    {{ end }}
+  </ul>
+
+</div>
+

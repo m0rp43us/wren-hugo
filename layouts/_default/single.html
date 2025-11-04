@@ -1,0 +1,154 @@
+{{ define "main" }}
+<article class="single-post">
+
+  <section class="section post-detail">
+    <div class="container">
+
+      <div class="post-main">
+
+        <div class="post-header">
+          
+          <div class="card-tag">
+            {{ if .Params.tags }}
+            {{ range .Params.tags }}
+            <a href="/tags/{{ . | urlize }}/" class="span hover-2">#{{ . }}</a>
+            {{ end }}
+            {{ end }}
+          </div>
+
+          <h1 class="headline headline-1 post-title">{{ .Title }}</h1>
+
+          <div class="card-wrapper">
+            <div class="profile-card">
+              <img src="{{ .Params.author.image | default "/assets/images/author-1.png" | relURL }}" width="48" height="48" loading="lazy" alt="{{ .Params.author.name | default .Site.Params.author.name }}"
+                class="profile-banner">
+
+              <div>(base) morpheus@localhost:~/Documents/github/wren$ hugo server
+Watching for changes in /home/morpheus/Documents/github/wren/{archetypes,content,layouts,static}
+Watching for config changes in /home/morpheus/Documents/github/wren/config.yaml
+Start building sites … 
+hugo v0.125.7-b1d808bc373f53ad37c8966bb02a6aea095db5f8+extended linux/amd64 BuildDate=2024-05-08T14:46:24Z VendorInfo=gohugoio
+
+Built in 20 ms
+Error: error building site: render: failed to render pages: render of "taxonomy" failed: "/home/morpheus/Documents/github/wren/layouts/_default/list.html:41:29": execute of template failed: template: _default/list.html:41:29: executing "main" at <first 2 .Params.tags>: error calling first: both limit and seq must be provided
+                <p class="card-title">{{ .Params.author.name | default .Site.Params.author.name }}</p>
+
+                <p class="card-subtitle">{{ .Date.Format "02 Jan 2006" }}</p>
+              </div>
+            </div>
+
+            <div class="wrapper">
+              <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+              <span class="span">{{ .ReadingTime }} mins read</span>
+            </div>
+          </div>
+
+          {{ if .Params.image }}
+          <figure class="post-image img-holder" style="--width: 1602; --height: 903;">
+            <img src="{{ .Params.image | relURL }}" width="1602" height="903" loading="lazy" alt="{{ .Title }}" class="img-cover">
+          </figure>
+          {{ end }}
+
+        </div>
+
+        <div class="post-content">
+          {{ .Content }}
+        </div>
+
+        <div class="post-footer">
+
+          <div class="card-tag">
+            {{ if .Params.tags }}
+            {{ range .Params.tags }}
+            <a href="/tags/{{ . | urlize }}/" class="span hover-2">#{{ . }}</a>
+            {{ end }}
+            {{ end }}
+          </div>
+
+          <div class="post-share">
+            <p class="share-title">Share this article:</p>
+            <ul class="social-list">
+              <li>
+                <a href="https://twitter.com/intent/tweet?url={{ .Permalink }}&text={{ .Title }}" class="social-link" target="_blank">
+                  <ion-icon name="logo-twitter"></ion-icon>
+                  <span class="span">Twitter</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink }}" class="social-link" target="_blank">
+                  <ion-icon name="logo-linkedin"></ion-icon>
+                  <span class="span">LinkedIn</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        {{ if .Site.RegularPages }}
+        <div class="related-posts">
+          <h2 class="headline headline-2 section-title">
+            <span class="span">Related Posts</span>
+          </h2>
+
+          <ul class="grid-list">
+            {{ $related := .Site.RegularPages.Related . | first 3 }}
+            {{ if $related }}
+            {{ range $related }}
+            <li>
+              <div class="recent-post-card">
+                <figure class="card-banner img-holder" style="--width: 271; --height: 258;">
+                  <img src="{{ .Params.image | default "/assets/images/recent-post-1.jpg" | relURL }}" width="271" height="258" loading="lazy"
+                    alt="{{ .Title }}" class="img-cover">
+                </figure>
+                <div class="card-content">
+                  <a href="{{ .RelPermalink }}" class="card-badge">{{ .Params.category | default "General" }}</a>
+                  <h3 class="headline headline-3 card-title">
+                    <a href="{{ .RelPermalink }}" class="link hover-2">{{ .Title }}</a>
+                  </h3>
+                  <p class="card-text">{{ .Summary | default (truncate 150 .Content) }}</p>
+                </div>
+              </div>
+            </li>
+            {{ end }}
+            {{ else }}
+            {{ range first 3 .Site.RegularPages }}
+            <li>
+              <div class="recent-post-card">
+                <figure class="card-banner img-holder" style="--width: 271; --height: 258;">
+                  <img src="{{ .Params.image | default "/assets/images/recent-post-1.jpg" | relURL }}" width="271" height="258" loading="lazy"
+                    alt="{{ .Title }}" class="img-cover">
+                </figure>
+                <div class="card-content">
+                  <a href="{{ .RelPermalink }}" class="card-badge">{{ .Params.category | default "General" }}</a>
+                  <h3 class="headline headline-3 card-title">
+                    <a href="{{ .RelPermalink }}" class="link hover-2">{{ .Title }}</a>
+                  </h3>
+                  <p class="card-text">{{ .Summary | default (truncate 150 .Content) }}</p>
+                </div>
+              </div>
+            </li>
+            {{ end }}
+            {{ end }}
+          </ul>
+        </div>
+        {{ end }}
+
+      </div>
+
+      <div class="post-aside grid-list">
+
+        {{ partial "popular-posts.html" . }}
+
+        {{ partial "comments.html" . }}
+
+        {{ partial "instagram.html" . }}
+
+      </div>
+
+    </div>
+  </section>
+
+</article>
+{{ end }}
+

@@ -1,0 +1,64 @@
+<div class="card aside-card">
+
+  <h3 class="headline headline-2 aside-title">
+    <span class="span">Popular Posts</span>
+  </h3>
+
+  <ul class="popular-list">
+    {{ range first 5 (where .Site.RegularPages.ByPublishDate.Reverse "Params.popular" true) }}
+    <li>
+      <div class="popular-card">
+
+        <figure class="card-banner img-holder" style="--width: 64; --height: 64;">
+          <img src="{{ .Params.image | default "/assets/images/popular-post-1.jpg" | relURL }}" width="64" height="64" loading="lazy"
+            alt="{{ .Title }}" class="img-cover">
+        </figure>
+
+        <div class="card-content">
+
+          <h4 class="headline headline-4 card-title">
+            <a href="{{ .RelPermalink }}" class="link hover-2">{{ .Title }}</a>
+          </h4>
+
+          <div class="warpper">
+            <p class="card-subtitle">{{ .ReadingTime }} mins read</p>
+
+            <time class="publish-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+          </div>
+
+        </div>
+
+      </div>
+    </li>
+    {{ else }}
+    {{ range first 5 .Site.RegularPages.ByPublishDate.Reverse }}
+    <li>
+      <div class="popular-card">
+
+        <figure class="card-banner img-holder" style="--width: 64; --height: 64;">
+          <img src="{{ .Params.image | default "/assets/images/popular-post-1.jpg" | relURL }}" width="64" height="64" loading="lazy"
+            alt="{{ .Title }}" class="img-cover">
+        </figure>
+
+        <div class="card-content">
+
+          <h4 class="headline headline-4 card-title">
+            <a href="{{ .RelPermalink }}" class="link hover-2">{{ .Title }}</a>
+          </h4>
+
+          <div class="warpper">
+            <p class="card-subtitle">{{ .ReadingTime }} mins read</p>
+
+            <time class="publish-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
+          </div>
+
+        </div>
+
+      </div>
+    </li>
+    {{ end }}
+    {{ end }}
+  </ul>
+
+</div>
+

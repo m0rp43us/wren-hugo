@@ -1,0 +1,129 @@
+baseURL: 'https://example.com'
+languageCode: 'en-us'
+title: 'wren-hugo - Personal Blog Template'
+
+# Author information
+params:
+  author:
+    name: "Wren Clark"
+    email: "hello@example.com"
+    bio: "I use animation as a third dimension by which to simplify experiences and guiding thro each and every interaction."
+  
+  # Site description
+  description: "This is a blog html template made by codewithsadee"
+  
+  # Hero section
+  hero:
+    subtitle: "Hello Everyone!"
+    title: "I'm Wren Clark"
+    text: "I use animation as a third dimension by which to simplify experiences and kuiding thro each and every interaction. I'm not adding motion just to spruce things up, but doing it in ways that."
+    image: "/assets/images/hero-banner.png"
+  
+  # Topics/Categories
+  topics:
+    - name: "Sport"
+      image: "/assets/images/topic-1.png"
+      count: 38
+    - name: "Travel"
+      image: "/assets/images/topic-2.png"
+      count: 63
+    - name: "Design"
+      image: "/assets/images/topic-3.png"
+      count: 78
+    - name: "Movie"
+      image: "/assets/images/topic-4.png"
+      count: 125
+    - name: "Lifestyle"
+      image: "/assets/images/topic-5.png"
+      count: 78
+  
+  # Popular tags
+  tags:
+    - name: "Travel"
+      image: "/assets/images/tag1.png"
+    - name: "Culture"
+      image: "/assets/images/tag2.png"
+    - name: "Lifestyle"
+      image: "/assets/images/tag3.png"
+    - name: "Fashion"
+      image: "/assets/images/tag4.png"
+    - name: "Food"
+      image: "/assets/images/tag5.png"
+    - name: "Space"
+      image: "/assets/images/tag6.png"
+    - name: "Animal"
+      image: "/assets/images/tag7.png"
+    - name: "Minimal"
+      image: "/assets/images/tag8.png"
+    - name: "Interior"
+      image: "/assets/images/tag9.png"
+    - name: "Plant"
+      image: "/assets/images/tag10.png"
+    - name: "Nature"
+      image: "/assets/images/tag11.png"
+    - name: "Business"
+      image: "/assets/images/tag12.png"
+  
+  # Footer
+  footer:
+    address: |
+      123 Main Street
+      New York, NY 10001
+    categories:
+      - "Action"
+      - "Business"
+      - "Adventure"
+      - "Canada"
+      - "America"
+      - "Curiosity"
+      - "Animal"
+      - "Dental"
+      - "Biology"
+      - "Design"
+      - "Breakfast"
+      - "Dessert"
+    social:
+      twitter: "#"
+      linkedin: "#"
+      instagram: "#"
+  
+  # Logo
+  logo: "/assets/images/logo.svg"
+
+# Menu configuration
+menu:
+  main:
+    - identifier: home
+      name: Home
+      url: /
+      weight: 1
+    - identifier: topics
+      name: Topics
+      url: /#topics
+      weight: 2
+    - identifier: featured
+      name: Featured Post
+      url: /#featured
+      weight: 3
+    - identifier: recent
+      name: Recent Post
+      url: /posts/
+      weight: 4
+    - identifier: contact
+      name: Contact
+      url: /#contact
+      weight: 5
+
+# Pagination
+paginate: 5
+paginatePath: "page"
+
+# Markup
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    style: "github"
+    codeFences: true
+
